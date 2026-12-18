@@ -1,0 +1,36 @@
+services:
+  quarry:
+    build: .
+    image: quarry-search:1.0.0
+    container_name: quarry
+    restart: unless-stopped
+    ports:
+      - "${QUARRY_PORT:-8000}:8000"
+    environment:
+      QUARRY_DATA_DIR: /data
+      # Unset values keep the instance in open development mode.
+      QUARRY_ADMIN_KEY: ${QUARRY_ADMIN_KEY:-}
+      QUARRY_SEARCH_KEY: ${QUARRY_SEARCH_KEY:-}
+      QUARRY_PEPPER: ${QUARRY_PEPPER:-}
+      QUARRY_RATE_LIMIT: ${QUARRY_RATE_LIMIT:-1200}
+      QUARRY_SEED_DEMO: ${QUARRY_SEED_DEMO:-true}
+    volumes:
+      - quarry-data:/data
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=2).status == 200 else 1)"
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+
+volumes:
+  quarry-data:

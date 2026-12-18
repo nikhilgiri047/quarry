@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Quarry — dig for the word you meant</title>
+<meta name="description" content="A from-scratch search engine: BM25F ranking, typo tolerance, facets and a SQL-style filter language." />
+<meta name="theme-color" content="#efe9dc" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<canvas id="strata" aria-hidden="true"></canvas>
+<div class="frame" aria-hidden="true"></div>
+
+<header class="masthead">
+  <a class="brand" href="/" aria-label="Quarry home">
+    <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="wordmark">Quarry</span>
+  </a>
+
+  <nav class="nav" aria-label="Instance controls">
+    <label class="nav-field">
+      <span class="nav-key">index</span>
+      <select id="indexSelect" aria-label="Select index"></select>
+    </label>
+    <span class="latency" id="latency" title="Server-side processing time">—</span>
+    <button class="ghost-btn" id="keyBtn" type="button" title="Set API key">key</button>
+    <a class="ghost-btn" href="/docs" target="_blank" rel="noreferrer">api</a>
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle colour theme">
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path class="sun" d="M12 4v2M12 18v2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M18.4 5.6l1.4-1.4M4.2 19.8l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle class="sun" cx="12" cy="12" r="3.4" stroke="currentColor" stroke-width="1.6" fill="none"/><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+    </button>
+  </nav>
+</header>
+
+<div class="rail" aria-hidden="true">survey no. 001 — inverted index</div>
+
+<main>
+  <section class="site">
+    <div class="site-main">
+      <p class="kicker reveal" style="--i:0">typo-tolerant · bm25f · self-hosted</p>
+      <h1 class="reveal" style="--i:1">Dig for the word<br />you <em>meant</em>.</h1>
+      <p class="lede reveal" style="--i:2">
+        A full-text index that shows its work. Fuzzy matching with a length-aware typo
+        budget, BM25F scoring per field, live facets and a filter language shaped like SQL —
+        every hit carries the reason it ranked where it did.
+      </p>
+
+      <form class="searchbox reveal" id="searchForm" role="search" autocomplete="off" style="--i:3">
+        <span class="search-label" aria-hidden="true">query</span>
+        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="m16.2 16.2 4.3 4.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <input id="q" name="q" type="search" spellcheck="false" placeholder="nolan · villeneuve · whhipalsh" aria-label="Search query" />
+        <kbd class="hint" aria-hidden="true">/</kbd>
+        <button class="clear-btn" id="clearBtn" type="button" hidden aria-label="Clear search">✕</button>
+      </form>
+
+      <div class="under-search reveal" style="--i:4">
+        <div class="did-you-mean" id="suggestions" aria-live="polite"></div>
+        <div class="filter-row">
+          <span class="filter-key">filter</span>
+          <input id="filter" type="text" spellcheck="false" placeholder='rating >= 8 AND year BETWEEN 1990 AND 2010' aria-label="Filter expression" />
+          <button class="ghost-btn small" id="filterHelp" type="button">syntax</button>
+        </div>
+        <p class="filter-error" id="filterError" role="alert"></p>
+        <div class="chips" id="activeFilters" aria-label="Active filters"></div>
+      </div>
+    </div>
+
+    <aside class="specimen reveal" style="--i:3" aria-label="Index specimen">
+      <p class="specimen-label">specimen</p>
+      <dl class="specimen-stats">
+        <div><dt>documents</dt><dd><strong id="statDocs">—</strong></dd></div>
+        <div><dt>terms</dt><dd><strong id="statTerms">—</strong></dd></div>
+        <div><dt>avg query</dt><dd><strong id="statLatency">—</strong><span class="unit">ms</span></dd></div>
+      </dl>
+      <p class="specimen-label">rank order</p>
+      <ol class="pipeline">
+        <li><span>01</span>typo</li>
+        <li><span>02</span>words</li>
+        <li><span>03</span>proximity</li>
+        <li><span>04</span>attribute</li>
+        <li><span>05</span>exactness</li>
+        <li><span>06</span>bm25f score</li>
+      </ol>
+      <p class="specimen-foot">ties break on document id — ranking is a tuple, never a blended float</p>
+    </aside>
+  </section>
+
+  <section class="workspace">
+    <aside class="facets" id="facets" aria-label="Filters"></aside>
+
+    <section class="results" aria-live="polite">
+      <div class="results-head">
+        <p class="count" id="resultCount">Searching…</p>
+        <div class="sort-controls" id="sortControls">
+          <span class="sort-label">sort</span>
+          <button class="sort-btn is-active" data-sort="" type="button">relevance</button>
+          <button class="sort-btn" data-sort="rating:desc" type="button">rating</button>
+          <button class="sort-btn" data-sort="year:desc" type="button">newest</button>
+        </div>
+      </div>
+      <ol class="hits" id="hits"></ol>
+      <div class="empty" id="empty" hidden>
+        <p class="empty-title">Nothing in this layer</p>
+        <p class="empty-body" id="emptyBody">Try fewer words, or clear the filter.</p>
+      </div>
+      <div class="pager" id="pager"></div>
+    </section>
+
+    <aside class="inspector" id="inspector">
+      <div class="inspector-empty" id="inspectorEmpty">
+        <p class="eyebrow">specimen sheet</p>
+        <p>Select a result to open its ranking record: the rule pipeline, the BM25F
+          contribution of each query term, the raw JSON and a copyable cURL call.</p>
+        <p class="hint-keys"><kbd>↑</kbd><kbd>↓</kbd> move · <kbd>/</kbd> search · <kbd>esc</kbd> close</p>
+      </div>
+      <div class="inspector-body" id="inspectorBody" hidden></div>
+    </aside>
+  </section>
+</main>
+
+<footer class="colophon">
+  <span>quarry 1.0.0</span>
+  <span class="colophon-rule" aria-hidden="true"></span>
+  <span>damerau–levenshtein · bm25f · snapshot + journal</span>
+  <span class="colophon-rule" aria-hidden="true"></span>
+  <span>zero third-party requests</span>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<dialog id="keyDialog" class="dialog">
+  <form method="dialog" id="keyForm">
+    <p class="eyebrow">access</p>
+    <h2>Connect to a secured instance</h2>
+    <p class="muted">This instance requires an API key. It is stored in this browser only.</p>
+    <label class="field">
+      <span>API key</span>
+      <input id="keyInput" type="password" placeholder="qk_…" autocomplete="off" />
+    </label>
+    <p class="filter-error" id="keyError" role="alert"></p>
+    <div class="dialog-actions">
+      <button class="ghost-btn" value="cancel" type="submit">Cancel</button>
+      <button class="primary-btn" id="keySave" value="save" type="submit">Save key</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="help-pop" id="filterHelpPop" hidden>
+  <p class="eyebrow">filter language</p>
+  <pre><code>genre = "science fiction"
+rating &gt;= 8 AND year &lt; 2010
+director IN ["Denis Villeneuve", "Alex Garland"]
+year BETWEEN 1990 AND 2005
+NOT language = "English"
+streaming = true</code></pre>
+  <p class="muted small">Strings compare case-insensitively. List fields match if any element matches.</p>
+</div>
+
+<script src="/strata.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
