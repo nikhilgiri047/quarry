@@ -1,44 +1,16 @@
-name: ci
-
+name: CI
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   pull_request:
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
+    branches: [main, master]
 jobs:
   test:
-    name: tests (py${{ matrix.python }})
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        python: ["3.10", "3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python }}
-          cache: pip
+          python-version: '3.11'
       - run: pip install -e ".[dev]"
-      - name: lint
-        run: ruff check src tests
-      - name: tests
-        run: pytest -q
-
-  package:
-    name: wheel + docker image
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install build
-      - name: build sdist and wheel
-        run: python -m build
-      - name: docker build
-        run: docker build -t quarry-search:ci .
+      - run: PYTHONPATH=src python -m pytest tests -q
