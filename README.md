@@ -1,5 +1,10 @@
 # Quarry
 
+![tests](https://img.shields.io/badge/tests-173%20passing-brightgreen)
+![runtime deps](https://img.shields.io/badge/runtime%20deps-0-blue)
+![network](https://img.shields.io/badge/network-offline-lightgrey)
+![license](https://img.shields.io/badge/license-MIT-green)
+
 A search engine you can hold in your head. Typo-tolerant, faceted, BM25F-ranked full-text search with a SQL-shaped filter language â€” no Elasticsearch cluster, no vector service, no cloud account. One Python process, one SQLite file, one static page.
 
 ## What it does
@@ -30,6 +35,9 @@ Open `http://127.0.0.1:8000`. Try `whhipalsh`, `intersteler`, or `villeneuve` â€
 - 173 tests passing
 
 ## Why it matters
+
+## Contributing
+See CONTRIBUTING.md.
 
 Most search engines require a vendor cluster or cloud account. Quarry is a single-process, zero-dependency search you run locally. Great for prototyping, learning how search works, or running on edge devices where you can't deploy Elasticsearch.
 
