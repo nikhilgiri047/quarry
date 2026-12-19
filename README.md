@@ -1,72 +1,97 @@
-# Quarry
+<div align="center">
+  <img src="docs/banner.svg" alt="Quarry banner" width="100%" />
+</div>
 
-A search engine you can hold in your head. Typo-tolerant, faceted, BM25F-ranked full-text search with a SQL-shaped filter language — no Elasticsearch cluster, no vector service, no cloud account. One Python process, one SQLite file, one static page.
+<p align="center">
+  <a href="https://github.com/nikhilgiri047/quarry/actions/workflows/ci.yml"><img src="https://github.com/nikhilgiri047/quarry/actions/workflows/ci.yml/badge.svg" alt="CI status" /></a>
+  <a href="https://github.com/nikhilgiri047/quarry/releases"><img src="https://img.shields.io/github/v/release/nikhilgiri047/quarry?color=7c3aed&label=release" alt="Latest release" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22c55e.svg" alt="MIT license" /></a>
+  <img src="https://img.shields.io/badge/runtime-Python%203.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+" />
+  <a href="https://github.com/nikhilgiri047/quarry/stargazers"><img src="https://img.shields.io/github/stars/nikhilgiri047/quarry?style=social" alt="GitHub stars" /></a>
+</p>
 
-![tests](https://img.shields.io/badge/tests-173%20passing-brightgreen)
-![runtime deps](https://img.shields.io/badge/runtime%20deps-0-blue)
-![network](https://img.shields.io/badge/network-offline-lightgrey)
-![license](https://img.shields.io/badge/license-MIT-green)
+<h3 align="center">Typo-tolerant, faceted full-text search with a SQL-style filter language — in one Python process.</h3>
 
-A search engine you can hold in your head. Typo-tolerant, faceted, BM25F-ranked full-text search with a SQL-shaped filter language — no Elasticsearch cluster, no vector service, no cloud account. One Python process, one SQLite file, one static page.
+<p align="center">Offline full-text search engine: typo-tolerant, faceted, BM25F-ranked search with a SQL-style filter language and explainable ranking.</p>
 
-## Quickstart
+<p align="center">
+  <a href="#quick-start"><strong>Quick start</strong></a> &middot;
+  <a href="#key-features"><strong>Features</strong></a> &middot;
+  <a href="#how-it-works"><strong>How it works</strong></a> &middot;
+  <a href="https://github.com/nikhilgiri047/quarry/discussions"><strong>Discussions</strong></a>
+</p>
 
-```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\\\\Scripts\\\\activate
-pip install -e .[dev]
+<p align="center">
+  <img src="docs/screenshots/overview.png" alt="Quarry dashboard" width="100%" />
+</p>
 
-quarry seed                      # writes a 36-film demo index into ./data
-quarry serve --port 8000         # API on /api/v1, dashboard on /
-```
+## Why Quarry?
 
-Open `http://127.0.0.1:8000`. Try `whhipalsh`, `intersteler`, or `villeneuve` — then press `/` to jump back to the search box, and use `↑`/`↓` to walk the results while the specimen sheet explains each ranking.
+Most search engines require a vendor cluster or a cloud account. Quarry is a single-process, zero-dependency search you run locally. Great for prototyping, learning how search works, or edge devices where Elasticsearch cannot run.
 
-## Why it exists
-
-Most search engines require a vendor cluster or cloud account. Quarry is a single-process, zero-dependency search you run locally. Great for prototyping, learning how search works, or running on edge devices where you can't deploy Elasticsearch.
+| | Quarry | Typical alternative |
+| --- | :---: | :---: |
+| Explains every ranking decision | Yes | Score only |
+| Typo tolerance with budgets | Yes | Plugin or cloud |
+| Runs in one Python process offline | Yes | Elasticsearch cluster |
 
 ## Who it's for
 
 - Developers learning how full-text search works
-- Teams prototyping search features without cloud costs
-- Edge deployments where Elasticsearch can't run
-- Anyone who needs a static, single-file search engine
+- Teams prototyping search without cloud cost
+- Edge deployments that need a small search engine
 
 ## Key features
 
 - Inverted index with per-field statistics
-- Damerau-Levenshtein matcher with length-dependent typo budget
+- Damerau-Levenshtein typo matcher with a length-dependent typo budget
 - Hand-written query parser
-- Ranking pipeline whose every step can be explained to the person who typed the query
-- Faceted search with `rating >= 8.5 AND year >= 2000` style filters
+- BM25F ranking pipeline that explains every step to the person who typed the query
+- Faceted search with filters such as rating >= 8.5 AND year >= 2000
 - Explain JSON output for each hit
-- Same engine for server and one-off CLI queries
-- 173 tests passing
+- Same engine for the server, CLI, and dashboard; 36-film demo index
+- Python standard library only; local SQLite storage
 
-## Badges
+## Quick start
 
-![tests](https://img.shields.io/badge/tests-173%20passing-brightgreen)
-![runtime deps](https://img.shields.io/badge/runtime%20deps-0-blue)
-![network](https://img.shields.io/badge/network-offline-lightgrey)
-![license](https://img.shields.io/badge/license-MIT-green)
+**Requirements:** Python 3.10+. Python standard library only.
+
+```bash
+python -m pip install -e .[dev]
+quarry seed
+quarry serve --port 8000
+```
+
+A local dashboard on http://127.0.0.1:8000 with a seeded film index. Try whhipalsh or intersteler.
+
+## Usage
+
+```bash
+quarry search "villeneuve" --explain
+quarry serve --port 8000
+```
+
+## How it works
+
+The analysis is deterministic and explainable. Core building blocks:
+
+- BM25F field-weighted ranking
+- Damerau-Levenshtein typo distance
+- Faceted filtering over inverted index
+
+Every result is computed locally. No cloud calls, no telemetry, no hidden heuristics.
 
 ## Documentation
 
-- `docs/` — query parser, ranking pipeline, faceted search guide
+- [PRIOR_ART.md](PRIOR_ART.md) — prior art and where this project adds value
+- [SECURITY.md](SECURITY.md) — how to report a vulnerability
+- [CONTRIBUTING.md](CONTRIBUTING.md) — development setup and pull request rules
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — community standards
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Security
-
-See [SECURITY.md](SECURITY.md).
-
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=nikhilgiri047/quarry&type=Date)](https://star-history.com/#nikhilgiri047/quarry&Date)
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, run the test suite, and keep changes focused.
 
 ## License
 
-MIT
+MIT &copy; [nikhilgiri047](https://github.com/nikhilgiri047/quarry). See [LICENSE](LICENSE).

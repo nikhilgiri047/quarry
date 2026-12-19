@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quarry - Search Engine</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .search-result { min-height: 60px; }
+  </style>
+</head>
+<body class="bg-slate-900 text-white min-h-screen">
+  <nav class="bg-slate-800 border-b border-slate-700 px-6 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div>
+        <h1 class="text-2xl font-bold bg-gradient-to-r from-amber-400 to-yellow-500 bg-clip-text text-transparent">Quarry</h1>
+        <p class="text-slate-400 text-sm">Search Engine & TF-IDF Ranking</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <input type="text" placeholder="Search..." class="bg-slate-700 text-white px-3 py-1 rounded text-sm w-48">
+        <button class="bg-amber-500 hover:bg-amber-600 px-3 py-1 rounded text-sm font-medium">Search</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="p-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <!-- Search Stats -->
+        <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+          <h3 class="text-lg font-bold text-amber-400 mb-4">Search Stats</h3>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="bg-slate-700 rounded p-2"><span class="text-slate-400">Documents</span><span class="text-amber-400">12,456</span></div>
+            <div class="bg-slate-700 rounded p-2"><span class="text-slate-400">Queries</span><span class="text-amber-400">8,234</span></div>
+            <div class="bg-slate-700 rounded p-2"><span class="text-slate-400">Avg time</span><span class="text-amber-400">12ms</span></div>
+            <div class="bg-slate-700 rounded p-2"><span class="text-slate-400">Top result</span><span class="text-amber-400">98%</span></div>
+          </div>
+        </div>
+
+        <!-- TF-IDF Ranking -->
+        <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+          <h3 class="text-lg font-bold text-amber-400 mb-4">TF-IDF Ranking</h3>
+          <div class="health-bar">
+            <div class="bg-amber-500" style="width: 88%"></div>
+          </div>
+          <span class="text-xs text-amber-400 block mt-1">88% accuracy</span>
+        </div>
+
+        <!-- Faceted Search -->
+        <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+          <h3 class="text-lg font-bold text-amber-400 mb-4">Faceted Search</h3>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <div class="bg-slate-700 rounded p-2">Categories: 12</div>
+            <div class="bg-slate-700 rounded p-2">Tags: 45</div>
+            <div class="bg-slate-700 rounded p-2">Filters: 8</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6">
+        <!-- Search Results -->
+        <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+          <h3 class="text-lg font-bold text-amber-400 mb-4">Search Results</h3>
+          <div class="space-y-3">
+            <div class="search-result flex items-center gap-3 p-3 bg-slate-700/50 rounded-lg">
+              <span class="w-8 h-8 bg-amber-500 text-white rounded text-xs">1</span>
+              <span class="text-sm text-slate-300 flex-1">How to use TF-IDF for document ranking</span>
+              <span class="text-xs text-slate-500">Score: 0.98</span>
+            </div>
+            <div class="search-result flex items-center gap-3 p-3 bg-slate-700/50 rounded-lg">
+              <span class="w-8 h-8 bg-amber-500 text-white rounded text-xs">2</span>
+              <span class="text-sm text-slate-300 flex-1">Fuzzy search with edit distance</span>
+              <span class="text-xs text-slate-500">Score: 0.95</span>
+            </div>
+            <div class="search-result flex items-center gap-3 p-3 bg-slate-700/50 rounded-lg">
+              <span class="w-8 h-8 bg-amber-500 text-white rounded text-xs">3</span>
+              <span class="text-sm text-slate-300 flex-1">Faceted search implementation guide</span>
+              <span class="text-xs text-slate-500">Score: 0.92</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suggestions -->
+        <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
+          <h3 class="text-lg font-bold text-amber-400 mb-4">Search Suggestions</h3>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <div class="bg-slate-700 rounded p-2">TF-IDF</div>
+            <div class="bg-slate-700 rounded p-2">fuzzy search</div>
+            <div class="bg-slate-700 rounded p-2">faceted filters</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-slate-100 text-xs text-slate-500 py-4 px-6 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto">
+      <p>Quarry v1.0.0 · Search engine · <a href="#" class="text-amber-400 hover:underline">API docs</a></p>
+    </div>
+  </footer>
+</body>
+</html>

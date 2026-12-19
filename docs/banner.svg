@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-label="Quarry">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080d1a"/>
+      <stop offset="0.55" stop-color="#0c1326"/>
+      <stop offset="1" stop-color="#0a1020"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eab308"/>
+      <stop offset="1" stop-color="#f97316"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.88" cy="0.2" r="0.75">
+      <stop offset="0" stop-color="#eab308" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#eab308" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.08" cy="1" r="0.7">
+      <stop offset="0" stop-color="#f97316" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#ffffff" fill-opacity="0.08"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="300" fill="url(#bg)"/>
+  <rect width="1280" height="300" fill="url(#dots)"/>
+  <rect width="1280" height="300" fill="url(#glow1)"/>
+  <rect width="1280" height="300" fill="url(#glow2)"/>
+  <g opacity="0.35" fill="none" stroke="url(#accent)" stroke-width="1.5">
+    <circle cx="1085" cy="150" r="170"/>
+    <circle cx="1085" cy="150" r="120"/>
+    <circle cx="1085" cy="150" r="72"/>
+  </g>
+  <rect x="0" y="0" width="8" height="300" fill="url(#accent)"/>
+  <rect x="996" y="72" width="156" height="156" rx="38" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
+  <rect x="1032" y="108" width="84" height="84" rx="20" fill="url(#accent)"/>
+  <text x="1074" y="161" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="800" fill="#ffffff">QU</text>
+  <text x="72" y="100" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="62" font-weight="800" fill="#ffffff" letter-spacing="0.5">Quarry</text>
+  <text x="72" y="186" font-size="24" fill="#dbe3f4" font-weight="500">Typo-tolerant, faceted full-text search with a SQL-style</text><text x="72" y="218" font-size="24" fill="#dbe3f4" font-weight="500">filter language — in one Python process.</text>
+  <text x="72" y="264" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#8fa3c4" letter-spacing="2.2">PYTHON 3.10+  ·  PYTHON STANDARD LIBRARY ONLY  ·  MIT</text>
+</svg>
